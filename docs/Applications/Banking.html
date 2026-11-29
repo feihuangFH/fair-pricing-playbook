@@ -461,6 +461,7 @@ window.Quarto = {
 <li><strong>No omitted-variable bias / controlling for the protected variable (CPV).</strong> The prediction each borrower receives does not depend on group membership, controlling for all risk factors. <span class="citation" data-cites="fuster2022predictably">Fuster et al. (<a href="#ref-fuster2022predictably" role="doc-biblioref">2022</a>)</span> examine how machine learning affects inequality in credit market outcomes, using a framework related to this criterion.</li>
 </ul>
 <p><strong>What counts as a legitimate factor</strong> in lending is the analogue of the legitimate-factors question in insurance (Step 2). Repayment history, debt-to-income ratio, loan-to-value ratio, and credit utilisation are generally accepted. Geography (zip code, census tract) is contested: it carries credit signal but also redlining history. The list must be agreed with legal and compliance before any model is built.</p>
+<p><strong>Data infrastructure.</strong> In the United States, fair lending analysis relies heavily on Home Mortgage Disclosure Act (HMDA) data, which requires covered lenders to report loan-level application and outcome data including applicant race, ethnicity, and sex. HMDA data make it possible to test for disparate impact across demographic groups at scale. No equivalent public data source exists for personal loans or credit cards, which makes fair lending analysis in those products more dependent on proprietary data and internal testing.</p>
 </section>
 <section id="step-2-design-fair-pricing" class="level4">
 <h4 class="anchored" data-anchor-id="step-2-design-fair-pricing">Step 2 · Design fair pricing</h4>
@@ -501,6 +502,10 @@ window.Quarto = {
 </table>
 <p>The core modelling question is the same: how much of the rate differential across protected groups reflects legitimate credit risk, and how much reflects proxy discrimination? MCDP separates these by retaining legitimate credit factors while debiasing other predictors. MC computes a discrimination-free rate by averaging the full model’s output over all protected-group values.</p>
 <p><span class="citation" data-cites="bartlett2022consumer">Bartlett et al. (<a href="#ref-bartlett2022consumer" role="doc-biblioref">2022</a>)</span> estimate that, in GSE purchase mortgage comparisons, minority borrowers pay several basis points more than comparable white borrowers after controlling for observable risk characteristics, with smaller differentials in some refinance comparisons. The CPV and MCDP designs could be explored as ways to reduce such residual disparities, subject to lending-specific validation and legal review.</p>
+<p><strong>Credit-specific modelling challenges.</strong> Three difficulties arise in consumer lending that do not have a close counterpart in insurance pricing.</p>
+<p>The first is <strong>label bias</strong>. The outcome variable used to train a credit model — typically a default or delinquency flag — reflects past lending decisions, not the true creditworthiness of every applicant. Applicants who were denied credit never appear in the training data with an observed outcome. If past loan officers discriminated against minority applicants, the surviving loan book is a biased sample: minority borrowers who were approved faced a higher bar, so their observed default rates understate the true credit quality of the broader minority population. A model trained on this data perpetuates the original bias. <span class="citation" data-cites="dobbie2021measuring">Dobbie et al. (<a href="#ref-dobbie2021measuring" role="doc-biblioref">2021</a>)</span> use a discontinuity in automated underwriting scores to identify the causal effect of loan officer discretion, finding evidence of racial bias in marginal lending decisions that credit scores alone cannot correct.</p>
+<p>The second is <strong>feedback loops</strong>. A deployed credit model shapes the composition of future training data. A model that systematically under-scores certain groups reduces their approval rates, which removes them from the next round of training data, reinforcing the original pattern. Insurers observe claims outcomes for all policyholders they cover, not only those who pass a screening step, so this dynamic does not arise in insurance pricing in the same way.</p>
+<p>The third is <strong>thin-file populations</strong>. Many borrowers — younger people, recent immigrants, and those who have avoided formal credit — have limited credit history. Standard credit scoring models assign them uncertain or penalised scores, not because they are high-risk but because the data are sparse. Fairness interventions that rely on rich covariate sets to control for legitimate risk factors may perform poorly for thin-file borrowers, whose legitimate risk profile cannot be estimated reliably from the available record. Alternative data sources (rent payments, utility bills, bank account behaviour) are increasingly used to extend coverage, but they introduce their own proxy risks.</p>
 </section>
 <section id="step-3-assess-impact" class="level4">
 <h4 class="anchored" data-anchor-id="step-3-assess-impact">Step 3 · Assess impact</h4>
@@ -543,18 +548,22 @@ window.Quarto = {
 <td><span class="citation" data-cites="bartlett2022consumer">Bartlett et al. (<a href="#ref-bartlett2022consumer" role="doc-biblioref">2022</a>)</span></td>
 </tr>
 <tr class="odd">
+<td>Bias measurement in consumer lending</td>
+<td><span class="citation" data-cites="dobbie2021measuring">Dobbie et al. (<a href="#ref-dobbie2021measuring" role="doc-biblioref">2021</a>)</span></td>
+</tr>
+<tr class="even">
 <td>Fair lending regulation (US)</td>
 <td><span class="citation" data-cites="cfpb2023fairlending">Consumer Financial Protection Bureau (<a href="#ref-cfpb2023fairlending" role="doc-biblioref">2023</a>)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>EU AI Act and credit scoring</td>
 <td><span class="citation" data-cites="euaiact2024">European Parliament and Council (<a href="#ref-euaiact2024" role="doc-biblioref">2024</a>)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>UK Consumer Duty</td>
 <td><span class="citation" data-cites="fca2023consumerdutyguidance">Financial Conduct Authority (<a href="#ref-fca2023consumerdutyguidance" role="doc-biblioref">2023</a>)</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Proxy variable and audit methodology</td>
 <td><span class="citation" data-cites="xin2026proxyrace">Xin et al. (<a href="#ref-xin2026proxyrace" role="doc-biblioref">2026</a>)</span>; <span class="citation" data-cites="huang2026fairtesting">Huang and Hooker (<a href="#ref-huang2026fairtesting" role="doc-biblioref">2026</a>)</span></td>
 </tr>
@@ -577,6 +586,9 @@ Board of Governors of the Federal Reserve System and Office of the Comptroller o
 </div>
 <div id="ref-cfpb2023fairlending" class="csl-entry" role="listitem">
 Consumer Financial Protection Bureau. 2023. <em>Fair Lending Report of the Consumer Financial Protection Bureau</em>. <a href="https://www.consumerfinance.gov/data-research/research-reports/fair-lending-report-of-the-consumer-financial-protection-bureau-2023/">https://www.consumerfinance.gov/data-research/research-reports/fair-lending-report-of-the-consumer-financial-protection-bureau-2023/</a>.
+</div>
+<div id="ref-dobbie2021measuring" class="csl-entry" role="listitem">
+Dobbie, Will, Andres Liberman, Daniel Paravisini, and Vikram Pathania. 2021. <span>“Measuring Bias in Consumer Lending.”</span> <em>Review of Economic Studies</em> 88 (6): 2799–832. <a href="https://doi.org/10.1093/restud/rdaa078">https://doi.org/10.1093/restud/rdaa078</a>.
 </div>
 <div id="ref-euaiact2024" class="csl-entry" role="listitem">
 European Parliament and Council. 2024. <em>Regulation (<span>EU</span>) 2024/1689 of the <span>European Parliament</span> and of the <span>Council</span> Laying down Harmonised Rules on Artificial Intelligence (<span>Artificial Intelligence Act</span>)</em>. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689</a>.
