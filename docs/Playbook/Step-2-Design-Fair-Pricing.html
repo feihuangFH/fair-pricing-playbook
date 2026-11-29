@@ -387,7 +387,7 @@ window.Quarto = {
 <section id="how-can-fair-pricing-be-achieved" class="level3">
 <h3 class="anchored" data-anchor-id="how-can-fair-pricing-be-achieved">How do you build a fair pricing model?</h3>
 <p>Step 1 introduced the firm that removed gender from its model, only to find that postcode, vehicle type, and annual mileage were still carrying gender information through the outputs. Step 2 is about what to do next. Simply removing the protected attribute is one option, though it is the most limited one. This step presents four model designs, each targeting a different fairness criterion, and maps each design to the criterion it is intended to address.</p>
-<p>There are three points at which you can intervene. You can adjust the data before the model sees it (pre-processing). You can build fairness directly into the model’s training objective (in-processing). Or you can adjust the model’s predictions after training is complete (post-processing). Each approach works best for different fairness criteria. The choice should follow from Step 1, not from what is easiest to implement.</p>
+<p>There are three points at which you can intervene. You can adjust the data before the model sees it (pre-processing). You can build fairness directly into the model’s training objective (in-processing). Or you can adjust the model’s predictions after training is complete (post-processing). Each approach works best for different fairness criteria. The choice should follow from Step 1, not from what is easiest to implement. The taxonomy and its trade-offs are discussed in depth in <span class="citation" data-cites="barocas2023fairness">Barocas et al. (<a href="#ref-barocas2023fairness" role="doc-biblioref">2023</a>)</span>; the insurance-specific implementations here draw primarily on <span class="citation" data-cites="lindholm-etal-2022-discrimination">Lindholm et al. (<a href="#ref-lindholm-etal-2022-discrimination" role="doc-biblioref">2022</a>)</span> and <span class="citation" data-cites="xin2024antidiscrimination">Xin and Huang (<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">2024</a>)</span>.</p>
 <div class="callout callout-style-simple callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -690,6 +690,9 @@ window.Quarto = {
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-araiza2022discrimination" class="csl-entry" role="listitem">
 Araiza Iturria, Carlos Andrés, Mary Hardy, and Paul Marriott. 2024. <span>“A Discrimination-Free Premium Under a Causal Framework.”</span> <em>North American Actuarial Journal</em> 28 (4): 801–21. <a href="https://doi.org/10.1080/10920277.2023.2291524">https://doi.org/10.1080/10920277.2023.2291524</a>.
+</div>
+<div id="ref-barocas2023fairness" class="csl-entry" role="listitem">
+Barocas, Solon, Moritz Hardt, and Arvind Narayanan. 2023. <em>Fairness and Machine Learning: Limitations and Opportunities</em>. MIT Press. <a href="https://fairmlbook.org">https://fairmlbook.org</a>.
 </div>
 <div id="ref-charpentier2024insurance" class="csl-entry" role="listitem">
 Charpentier, Arthur. 2024. <em>Insurance, Biases, Discrimination and Fairness</em>. 1st ed. Springer Actuarial. Springer Nature Switzerland. <a href="https://doi.org/10.1007/978-3-031-49783-4">https://doi.org/10.1007/978-3-031-49783-4</a>.

@@ -300,6 +300,7 @@ window.Quarto = {
   <li><a href="#three-outcomes" id="toc-three-outcomes" class="nav-link" data-scroll-target="#three-outcomes">Three outcomes</a></li>
   <li><a href="#feature-importance-check" id="toc-feature-importance-check" class="nav-link" data-scroll-target="#feature-importance-check">Feature importance check</a></li>
   <li><a href="#governance-and-monitoring" id="toc-governance-and-monitoring" class="nav-link" data-scroll-target="#governance-and-monitoring">Governance and monitoring</a></li>
+  <li><a href="#regulatory-and-governance-context" id="toc-regulatory-and-governance-context" class="nav-link" data-scroll-target="#regulatory-and-governance-context">Regulatory and governance context</a></li>
   <li><a href="#checklist" id="toc-checklist" class="nav-link" data-scroll-target="#checklist">Checklist</a></li>
   </ul>
 </nav>
@@ -702,6 +703,11 @@ window.Quarto = {
 </div>
 </div>
 </section>
+<section id="regulatory-and-governance-context" class="level3">
+<h3 class="anchored" data-anchor-id="regulatory-and-governance-context">Regulatory and governance context</h3>
+<p>The EU AI Act (Regulation (EU) 2024/1689) explicitly classifies AI systems used for risk assessment and pricing in life and health insurance as high-risk (Annex III, item 5(c)), with obligations applying from August 2026 <span class="citation" data-cites="euaiact2024">(<a href="#ref-euaiact2024" role="doc-biblioref">European Parliament and Council 2024</a>)</span>. High-risk system requirements include a risk management system maintained throughout the model lifecycle, data governance practices covering training and validation data, technical documentation sufficient for regulatory assessment, automatic logging, human oversight mechanisms, and demonstrated accuracy and robustness. The audit protocol in this step overlaps directly with these requirements: pre-committed protocol documentation maps to technical documentation obligations; the TOST-based compliance demonstration aligns with accuracy and robustness testing; and the reproducibility manifest supports logging obligations. For motor and property insurance, Annex III does not list pricing AI as high-risk under the current text, so the Act’s high-risk obligations do not apply directly — though product-oversight obligations under EIOPA’s supervisory framework still apply <span class="citation" data-cites="eiopa2023pricewalk">(<a href="#ref-eiopa2023pricewalk" role="doc-biblioref">European Insurance and Occupational Pensions Authority 2023</a>)</span>.</p>
+<p>The broader algorithmic auditing literature offers frameworks that complement the statistical approach in this step. <span class="citation" data-cites="raji2020closing">Raji et al. (<a href="#ref-raji2020closing" role="doc-biblioref">2020</a>)</span> argue for end-to-end internal auditing that integrates fairness review throughout the model development lifecycle, rather than treating it as a final-stage compliance check — a perspective consistent with the emphasis here on pre-committed protocol design and ongoing monitoring. <span class="citation" data-cites="mitchell2019modelcards">Mitchell et al. (<a href="#ref-mitchell2019modelcards" role="doc-biblioref">2019</a>)</span> propose model cards as a standard format for documenting intended use, performance characteristics, and known limitations across population subgroups, a practice aligned with the EU AI Act’s technical documentation requirements and with emerging actuarial governance expectations.</p>
+</section>
 <section id="checklist" class="level3">
 <h3 class="anchored" data-anchor-id="checklist">Checklist</h3>
 <p>This checklist covers audit execution. Roles, monitoring, and remediation ownership are in <a href="#governance-and-monitoring">Governance and monitoring</a>.</p>
@@ -771,11 +777,20 @@ window.Quarto = {
 <div id="ref-doradoi-2023-concerning" class="csl-entry" role="listitem">
 Colorado Division of Insurance. 2023. <em>Concerning Quantitative Testing of External Consumer Data and Information Sources, Algorithms, and Predictive Models Used for Life Insurance Underwriting for Unfairly Discriminatory Outcomes</em>. <a href="https://drive.google.com/file/d/1BMFuRKbh39Q7YckPqrhrCRuWp29vJ44O/view" class="uri">Https://drive.google.com/file/d/1BMFuRKbh39Q7YckPqrhrCRuWp29vJ44O/view</a>.
 </div>
+<div id="ref-eiopa2023pricewalk" class="csl-entry" role="listitem">
+European Insurance and Occupational Pensions Authority. 2023. <em>Supervisory Statement on Differential Pricing Practices in Non-Life Insurance</em>. <a href="https://www.eiopa.europa.eu/document/download/EIOPA-BoS-23-076-Supervisory-Statement-on-differential-pricing-practices_en" class="uri">Https://www.eiopa.europa.eu/document/download/EIOPA-BoS-23-076-Supervisory-Statement-on-differential-pricing-practices_en</a>.
+</div>
+<div id="ref-euaiact2024" class="csl-entry" role="listitem">
+European Parliament and Council. 2024. <em>Regulation (<span>EU</span>) 2024/1689 of the <span>European Parliament</span> and of the <span>Council</span> Laying down Harmonised Rules on Artificial Intelligence (<span>Artificial Intelligence Act</span>)</em>. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689</a>.
+</div>
 <div id="ref-huang2026fairtesting" class="csl-entry" role="listitem">
 Huang, Fei, and Giles Hooker. 2026. <em>Fairness Testing for Algorithmic Pricing</em>. <a href="https://arxiv.org/abs/2605.11614">https://arxiv.org/abs/2605.11614</a>.
 </div>
 <div id="ref-larson-etal-2017-minority" class="csl-entry" role="listitem">
 Larson, Jeff, Julia Angwin, Lauren Kirchner, and Surya Mattu. 2017. <em>Minority Neighborhoods Pay Higher Car Insurance Premiums Than White Areas with the Same Risk</em>. ProPublica and Consumer Reports. <a href="https://www.propublica.org/article/minority-neighborhoods-higher-car-insurance-premiums-white-areas-same-risk">https://www.propublica.org/article/minority-neighborhoods-higher-car-insurance-premiums-white-areas-same-risk</a>.
+</div>
+<div id="ref-mitchell2019modelcards" class="csl-entry" role="listitem">
+Mitchell, Margaret, Simone Wu, Andrew Zaldivar, et al. 2019. <span>“Model Cards for Model Reporting.”</span> <em>Proceedings of the Conference on Fairness, Accountability, and Transparency</em>, FAT* ’19, 220–29. <a href="https://doi.org/10.1145/3287560.3287596">https://doi.org/10.1145/3287560.3287596</a>.
 </div>
 <div id="ref-naic2020predictivemodels" class="csl-entry" role="listitem">
 National Association of Insurance Commissioners. 2020. <em>Regulatory Review of Predictive Models</em>. <a href="https://content.naic.org/sites/default/files/inline-files/CASTF%20Predictive%20Models%20White%20Paper.pdf" class="uri">Https://content.naic.org/sites/default/files/inline-files/CASTF%20Predictive%20Models%20White%20Paper.pdf</a>.
@@ -785,6 +800,9 @@ National Association of Insurance Commissioners. 2022. <em>Regulatory Review of 
 </div>
 <div id="ref-nydfs-2024-final" class="csl-entry" role="listitem">
 New York State Department of Financial Services. 2024. <em>Insurance Circular Letter No. 7 (2024): Use of Artificial Intelligence Systems and External Consumer Data and Information Sources in Insurance Underwriting and Pricing</em>. <a href="https://www.dfs.ny.gov/industry-guidance/circular-letters/cl2024-07" class="uri">Https://www.dfs.ny.gov/industry-guidance/circular-letters/cl2024-07</a>.
+</div>
+<div id="ref-raji2020closing" class="csl-entry" role="listitem">
+Raji, Inioluwa Deborah, Andrew Smart, Rebecca N. White, et al. 2020. <span>“Closing the <span>AI</span> Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing.”</span> <em>Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency</em>, FAccT ’20, 33–44. <a href="https://doi.org/10.1145/3351095.3372873">https://doi.org/10.1145/3351095.3372873</a>.
 </div>
 <div id="ref-schuirmann-1987-comparison" class="csl-entry" role="listitem">
 Schuirmann, Donald J. 1987. <span>“A Comparison of the Two One-Sided Tests Procedure and the Power Approach for Assessing the Equivalence of Average Bioavailability.”</span> <em>Journal of Pharmacokinetics and Biopharmaceutics</em> 15 (6): 657–80.
