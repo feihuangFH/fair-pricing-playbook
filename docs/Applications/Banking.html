@@ -447,7 +447,15 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<section id="uk-consumer-duty" class="level4">
+<h4 class="anchored" data-anchor-id="uk-consumer-duty">UK Consumer Duty</h4>
+<p>The FCA’s Consumer Duty (PS22/9, effective July 2023) takes an outcomes-based approach that differs from the act-prohibition structure of ECOA or the documentation requirements of the EU AI Act. Rather than prohibiting specific practices, it requires firms to demonstrate that their products and services deliver good outcomes for retail customers — including fair value and fair treatment — across all customer groups <span class="citation" data-cites="fca2023consumerdutyguidance">(<a href="#ref-fca2023consumerdutyguidance" role="doc-biblioref">Financial Conduct Authority 2023</a>)</span>.</p>
+<p>Two aspects are directly relevant to algorithmic credit.</p>
+<p>First, the Duty requires firms to identify customers who may be at risk of worse outcomes, including those with characteristics of vulnerability such as poor health, low financial resilience, or significant life events. This group overlaps with, but is not identical to, protected characteristics under the Equality Act 2010. A firm relying on FTU (removing protected attributes from the model) may still fail the Consumer Duty if vulnerable groups systematically receive worse outcomes through proxy variables.</p>
+<p>Second, the fair value requirement asks whether the price a customer pays is reasonable relative to the benefits they receive. This adds a distributional question on top of the statistical fairness criteria in Step 1: even a model that satisfies conditional demographic parity may fail Consumer Duty review if certain groups consistently receive poor value relative to their risk.</p>
+<p>The FCA has also published discussion papers on algorithmic decision-making in credit (DP21/4 and subsequent work), signalling that model transparency and outcome monitoring are ongoing supervisory priorities.</p>
 <p>The key regulatory distinction in lending, as in insurance, is between <strong>disparate treatment</strong> (explicitly using a protected attribute) and <strong>disparate impact</strong> (using neutral variables whose combined effect disadvantages a protected group). The scope of disparate-impact liability varies by jurisdiction: as of July 2026, the CFPB’s Regulation B no longer recognises disparate-impact liability under ECOA at the federal level, while state fair lending laws and other federal statutes may still apply. The evidential standard and enforcement approach differ across regimes. The EU AI Act adds a governance layer on top: firms must document and test high-risk AI systems before deployment, not only in response to a complaint.</p>
+</section>
 </section>
 <section id="mapping-the-four-steps-to-lending" class="level3">
 <h3 class="anchored" data-anchor-id="mapping-the-four-steps-to-lending">Mapping the four steps to lending</h3>
