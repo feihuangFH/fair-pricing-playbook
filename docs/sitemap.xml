@@ -1,51 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://fair.feihuang.org/Applications/Banking.html</loc>
-    <lastmod>2026-11-29T12:33:51.552Z</lastmod>
+    <loc>https://fair.feihuang.org/Applications/NaturalPerils.html</loc>
+    <lastmod>2026-12-09T11:38:45.720Z</lastmod>
   </url>
   <url>
-    <loc>https://fair.feihuang.org/Case Study 3/case_study3.html</loc>
-    <lastmod>2026-11-15T00:17:07.616Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fair.feihuang.org/Case Study 1/case_study1.html</loc>
-    <lastmod>2026-11-15T00:17:03.888Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fair.feihuang.org/Playbook/Step-4-Audit-the-System.html</loc>
-    <lastmod>2026-11-29T23:07:05.353Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fair.feihuang.org/Playbook/Step-2-Design-Fair-Pricing.html</loc>
-    <lastmod>2026-12-09T01:54:12.519Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fair.feihuang.org/about.html</loc>
-    <lastmod>2026-12-09T08:47:33.843Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fair.feihuang.org/index.html</loc>
-    <lastmod>2026-12-05T11:29:36.755Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fair.feihuang.org/Playbook/Step-1-Define-Fairness.html</loc>
-    <lastmod>2026-11-29T23:06:59.206Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fair.feihuang.org/Playbook/Step-3-Assess-Impact.html</loc>
-    <lastmod>2026-11-29T22:20:07.446Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fair.feihuang.org/Case-Studies/index.html</loc>
-    <lastmod>2026-06-07T13:35:09.000Z</lastmod>
+    <loc>https://fair.feihuang.org/Case Study 4/case_study4.html</loc>
+    <lastmod>2026-11-15T00:20:37.391Z</lastmod>
   </url>
   <url>
     <loc>https://fair.feihuang.org/Case Study 2/case_study2.html</loc>
     <lastmod>2026-11-15T00:20:41.830Z</lastmod>
   </url>
   <url>
-    <loc>https://fair.feihuang.org/Case Study 4/case_study4.html</loc>
-    <lastmod>2026-11-15T00:20:37.391Z</lastmod>
+    <loc>https://fair.feihuang.org/Case-Studies/index.html</loc>
+    <lastmod>2026-06-07T13:35:09.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/Playbook/Step-3-Assess-Impact.html</loc>
+    <lastmod>2026-11-29T22:20:07.446Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/Playbook/Step-1-Define-Fairness.html</loc>
+    <lastmod>2026-11-29T23:06:59.206Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/index.html</loc>
+    <lastmod>2026-12-05T11:29:36.755Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/about.html</loc>
+    <lastmod>2026-12-09T08:47:33.843Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/Playbook/Step-2-Design-Fair-Pricing.html</loc>
+    <lastmod>2026-12-09T01:54:12.519Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/Playbook/Step-4-Audit-the-System.html</loc>
+    <lastmod>2026-11-29T23:07:05.353Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/Case Study 1/case_study1.html</loc>
+    <lastmod>2026-11-15T00:17:03.888Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/Case Study 3/case_study3.html</loc>
+    <lastmod>2026-11-15T00:17:07.616Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fair.feihuang.org/Applications/Banking.html</loc>
+    <lastmod>2026-11-29T12:33:51.552Z</lastmod>
   </url>
 </urlset>
