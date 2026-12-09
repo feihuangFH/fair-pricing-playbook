@@ -364,7 +364,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <ul>
 <li>There are four main model designs, each implementing a different fairness criterion. The choice should follow from Step 1, not from what is most convenient to build.</li>
-<li>A fairer model is usually slightly less accurate. On a benchmark auto insurance dataset, the accuracy cost was modest while the reduction in price disparities between groups was substantial. Results on other datasets, products, or constraint choices may differ.</li>
+<li>The accuracy cost of a fairer model depends on the criterion and constraint design. On a benchmark auto insurance dataset, the cost was modest while the reduction in price disparities between groups was substantial. Results vary across datasets, products, and constraint choices.</li>
 <li>Fairness can be enforced at three stages: before training (adjusting the input data), during training (building fairness into the model objective), or after training (adjusting predictions). The right stage depends on the criterion chosen and the production system.</li>
 </ul>
 </div>
