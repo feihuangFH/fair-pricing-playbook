@@ -13,6 +13,24 @@ format:
 [Step 3: Assess impact](Step-3-Assess-Impact.html). Design and welfare analysis should be complete before auditing a deployed system. The protocol here can also be applied earlier: running fairness tests during Step 2 can reveal problems before they reach production. [Case Study: Fairness Testing](<../Case Study 4/case_study4.html>) provides a full implementation example.
 :::
 
+## What this step is about
+
+This step asks a simple question: does the deployed pricing system meet the fairness standard the firm committed to in Step 1? The answer requires a formal audit — not a search for the most comfortable result, but a pre-committed test with a verdict established before the data is examined.
+
+The word "audit" matters. A test checks whether a problem can be found. An audit demonstrates compliance. The difference is procedural: all design choices must be fixed and signed off before any pricing data is seen. A firm that looks at the data first and then decides how to analyse it has not run an audit.
+
+::: {.callout-note appearance="simple" icon="false"}
+## For governance readers
+
+Three questions for boards and senior management:
+
+1. Has the firm's audit protocol been pre-committed in writing, reviewed independently, and signed off before data is examined?
+2. What does a "pass" actually mean? The audit should demonstrate that the disparity falls within a pre-approved tolerance band, not merely that no violation was found.
+3. How often is the audit repeated, and who receives the result?
+
+See [Governance and monitoring](#governance-and-monitoring) for roles, escalation, and remediation.
+:::
+
 ::: {.callout-note appearance="simple" icon="false"}
 ## Key insights from this step
 

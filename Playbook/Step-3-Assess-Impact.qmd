@@ -13,6 +13,24 @@ format:
 [Step 2: Design fair pricing](Step-2-Design-Fair-Pricing.html). A fair cost model does not guarantee a fair final price or favourable welfare outcomes. [Case Study: Welfare Implications](<../Case Study 3/case_study3.html>) covers a full implementation example.
 :::
 
+## What this step is about
+
+This step asks whether the firm's pricing decisions produce fair outcomes for customers. Building a fair model in Step 2 is necessary but not sufficient. Prices also reflect demand modelling, price optimisation, and commercial adjustments. Each of these layers can reintroduce group disparities that the cost model removed.
+
+A firm can build a model that estimates equal expected costs for two groups, then apply a pricing strategy that charges loyal, low-switching customers more. If that group skews toward a protected characteristic, the final prices are discriminatory even though the underlying cost model was not. This step measures that gap.
+
+::: {.callout-note appearance="simple" icon="false"}
+## For governance readers
+
+Three questions for boards and senior management:
+
+1. Does the firm's pricing process include optimisation on customer behaviour (loyalty, switching likelihood)? If so, has the firm checked whether that layer reproduces group disparities?
+2. Which protected groups gain and which lose under each pricing rule the firm operates? Has the board approved the trade-off?
+3. Are participation effects monitored? If a fairer pricing rule prices certain groups out of the market, is that an acceptable outcome?
+
+See [Who gains and loses](#who-gains-and-loses) and [Pricing rules](#pricing-rules) for the analysis.
+:::
+
 ## Who gains and loses? {#who-gains-and-loses}
 
 Steps 1 and 2 focus on the model: what it predicts and how it treats different groups at the point of estimation. Step 3 asks a different question. Once fair predicted costs leave the model and enter the market, who actually benefits and who ends up worse off?

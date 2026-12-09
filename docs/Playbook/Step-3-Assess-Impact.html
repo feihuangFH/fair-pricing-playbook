@@ -254,7 +254,8 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#who-gains-and-loses" id="toc-who-gains-and-loses" class="nav-link active" data-scroll-target="#who-gains-and-loses">Who gains and loses?</a></li>
+  <li><a href="#what-this-step-is-about" id="toc-what-this-step-is-about" class="nav-link active" data-scroll-target="#what-this-step-is-about">What this step is about</a></li>
+  <li><a href="#who-gains-and-loses" id="toc-who-gains-and-loses" class="nav-link" data-scroll-target="#who-gains-and-loses">Who gains and loses?</a></li>
   <li><a href="#price-optimisation" id="toc-price-optimisation" class="nav-link" data-scroll-target="#price-optimisation">What is price optimisation?</a></li>
   <li><a href="#full-pricing-process" id="toc-full-pricing-process" class="nav-link" data-scroll-target="#full-pricing-process">The full pricing process</a></li>
   <li><a href="#pricing-rules" id="toc-pricing-rules" class="nav-link" data-scroll-target="#pricing-rules">Five pricing rules and who wins under each</a></li>
@@ -307,6 +308,30 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p><a href="Step-2-Design-Fair-Pricing.html">Step 2: Design fair pricing</a>. A fair cost model does not guarantee a fair final price or favourable welfare outcomes. <a href="../Case Study 3/case_study3.html">Case Study: Welfare Implications</a> covers a full implementation example.</p>
 </div>
 </div>
+<section id="what-this-step-is-about" class="level3">
+<h3 class="anchored" data-anchor-id="what-this-step-is-about">What this step is about</h3>
+<p>This step asks whether the firm’s pricing decisions produce fair outcomes for customers. Building a fair model in Step 2 is necessary but not sufficient. Prices also reflect demand modelling, price optimisation, and commercial adjustments. Each of these layers can reintroduce group disparities that the cost model removed.</p>
+<p>A firm can build a model that estimates equal expected costs for two groups, then apply a pricing strategy that charges loyal, low-switching customers more. If that group skews toward a protected characteristic, the final prices are discriminatory even though the underlying cost model was not. This step measures that gap.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For governance readers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Three questions for boards and senior management:</p>
+<ol type="1">
+<li>Does the firm’s pricing process include optimisation on customer behaviour (loyalty, switching likelihood)? If so, has the firm checked whether that layer reproduces group disparities?</li>
+<li>Which protected groups gain and which lose under each pricing rule the firm operates? Has the board approved the trade-off?</li>
+<li>Are participation effects monitored? If a fairer pricing rule prices certain groups out of the market, is that an acceptable outcome?</li>
+</ol>
+<p>See <a href="#who-gains-and-loses">Who gains and loses</a> and <a href="#pricing-rules">Pricing rules</a> for the analysis.</p>
+</div>
+</div>
+</section>
 <section id="who-gains-and-loses" class="level3">
 <h3 class="anchored" data-anchor-id="who-gains-and-loses">Who gains and loses?</h3>
 <p>Steps 1 and 2 focus on the model: what it predicts and how it treats different groups at the point of estimation. Step 3 asks a different question. Once fair predicted costs leave the model and enter the market, who actually benefits and who ends up worse off?</p>
@@ -333,7 +358,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -342,7 +367,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Welfare analysis applies even if your pricing process does not include a demand model or optimisation layer. Without price optimisation, the pipeline simplifies to expected cost plus a loading for expenses and profit. The welfare questions remain the same. The analysis is more straightforward.</p>
 <p><strong>What to measure.</strong> For each model design from Step 2 (M0, MU, MCDP, MC), compute average prices and markups by protected group. The markup is the difference between the price charged and the expected cost: the loading the customer pays above their risk. Check whether the loading is applied uniformly across groups or whether it varies by factors that correlate with protected attributes, even unintentionally.</p>
