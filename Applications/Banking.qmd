@@ -1,0 +1,133 @@
+---
+title: "Application: Consumer Credit"
+urlcolor: blue
+bibliography:
+  - ../Playbook/reference.bib
+format:
+  html: default
+---
+
+::: {.callout-tip appearance="simple" icon="false"}
+## How to use this page
+
+This page shows how the four-step playbook applies to consumer lending and credit. The steps themselves are unchanged. This page translates the framing, terminology, and regulatory context for banking practitioners.
+
+Read the four steps for the technical depth. This page bridges the concepts to the lending context.
+
+**Scope note.** This page applies a general fairness framework to lending. It is not a lending-specific legal or empirical validation. Regulatory requirements and evidential standards vary by jurisdiction and lending type.
+:::
+
+## Why lending raises the same fairness questions
+
+Algorithmic credit decisions and pricing share the structural problem that motivates this playbook. A model trained on repayment history, income, and geography can produce discriminatory outcomes even after explicitly protected attributes such as race are excluded. Research on US mortgage markets finds that algorithmic lending does not necessarily eliminate racial disparities: studies examine mortgage rates, approval odds, and the effects of more flexible prediction models, and their findings depend on the lender, loan type, and method [@bartlett2022consumer; @fuster2022predictably].
+
+The concern is the same as in insurance. Geography can act as a proxy for race in some settings, and other model inputs may carry similar information. The model never observes race directly, but it may approximate it through correlated variables. Removing race from the feature set addresses direct discrimination. It does not address indirect discrimination through proxies.
+
+## Where fair AI applies in banking
+
+| Product area | Decision | Fairness question | Regulatory hook |
+|---|---|---|---|
+| Home lending | Approval and rate | Do rates or approval odds differ by race, gender, or postcode after accounting for credit risk? | Indirect discrimination under RDA/SDA; NCCP Act 2009 |
+| Personal and consumer lending | Approval and rate | Do rates track credit risk or reflect demographic proxies? | NCCP Act 2009; Privacy and Other Legislation Amendment Act 2024 |
+| Credit cards | Limit and offers | Do limits or offers vary by protected group? | ASIC responsible lending; indirect discrimination |
+| Insurance pricing | Premium | Do premiums reflect risk or proxies for protected attributes? | EU AI Act Annex III; Colorado SB21-169 (international benchmark) |
+| Fraud and transaction monitoring | Decline or freeze | Do false-positive rates differ across demographic groups? | ASIC conduct obligations; indirect discrimination |
+| Financial hardship and collections | Hardship arrangement | Are assessments or repayment arrangements offered equitably? | NCCP Act 2009; ASIC hardship guidance |
+
+## Regulatory landscape {#regulation}
+
+| Jurisdiction | Key rule | What it requires |
+|---|---|---|
+| United States | Equal Credit Opportunity Act (ECOA, 15 U.S.C. §1691) | Prohibits discrimination in credit on race, colour, religion, national origin, sex, marital status, age, or public assistance status. Covers approvals, pricing, and terms [@ecoa1974] |
+| United States | CFPB fair lending supervision | Monitors disparate treatment. As of July 2026, Regulation B (ECOA's implementing regulation) was amended to remove the effects test and states that ECOA does not recognise disparate-impact liability; state fair lending laws and other federal statutes may impose broader requirements. SR 26-2 (Federal Reserve / OCC / FDIC, April 2026) sets current model risk management expectations; it supersedes SR 11-7 (2011) [@sr262026] |
+| United Kingdom | FCA Consumer Duty (PS22/9) | Firms must deliver good outcomes for all retail customers, including fair value and fair treatment across customer groups. Firms are expected to assess whether products and services deliver fair outcomes, including for identifiable groups that may be at risk of worse outcomes [@fca2023consumerdutyguidance] |
+| European Union | AI Act Annex III(5)(b) | Creditworthiness assessment is classified as a high-risk AI use case, subject to the Act's scope and exceptions. Fairness, transparency, and human oversight requirements apply; Annex III high-risk obligations are expected to apply from 2 December 2027 (current European Commission timeline, subject to change) [@euaiact2024] |
+| Australia | ASIC conduct obligations; anti-discrimination law | Consumer credit licensees owe responsible lending obligations under the National Consumer Credit Protection Act 2009 alongside broader conduct duties. ASIC's expectations extend to algorithmic decision-making. Federal and state anti-discrimination law covers indirect discrimination, which is functionally similar to disparate impact. The Privacy and Other Legislation Amendment Act 2024 adds a specific transparency obligation for covered automated decisions that significantly affect a person's rights or interests (APPs 1.7–1.9, Schedule 1 Part 15); these provisions commence 10 December 2026 [@privacyact2024] |
+
+### UK Consumer Duty
+
+The FCA's Consumer Duty (PS22/9, effective July 2023) takes an outcomes-based approach that differs from the act-prohibition structure of ECOA or the documentation requirements of the EU AI Act. Rather than prohibiting specific practices, it requires firms to demonstrate that their products and services deliver good outcomes for retail customers — including fair value and fair treatment — across all customer groups [@fca2023consumerdutyguidance].
+
+Two aspects are directly relevant to algorithmic credit.
+
+First, the Duty requires firms to identify customers who may be at risk of worse outcomes, including those with characteristics of vulnerability such as poor health, low financial resilience, or significant life events. This group overlaps with, but is not identical to, protected characteristics under the Equality Act 2010. A firm relying on FTU (removing protected attributes from the model) may still fail the Consumer Duty if vulnerable groups systematically receive worse outcomes through proxy variables.
+
+Second, the fair value requirement asks whether the price a customer pays is reasonable relative to the benefits they receive. This adds a distributional question on top of the statistical fairness criteria in Step 1: even a model that satisfies conditional demographic parity may fail Consumer Duty review if certain groups consistently receive poor value relative to their risk.
+
+The FCA has also published discussion papers on algorithmic decision-making in credit (DP21/4 and subsequent work), signalling that model transparency and outcome monitoring are ongoing supervisory priorities.
+
+The key regulatory distinction in lending, as in insurance, is between **disparate treatment** (explicitly using a protected attribute) and **disparate impact** (using neutral variables whose combined effect disadvantages a protected group). The scope of disparate-impact liability varies by jurisdiction: as of July 2026, the CFPB's Regulation B no longer recognises disparate-impact liability under ECOA at the federal level, while state fair lending laws and other federal statutes may still apply. The evidential standard and enforcement approach differ across regimes. The EU AI Act adds a governance layer on top: firms must document and test high-risk AI systems before deployment, not only in response to a complaint.
+
+## Mapping the four steps to lending
+
+### Step 1 · Define fairness
+
+The fairness criteria in [Step 1](../Playbook/Step-1-Define-Fairness.html) apply directly to lending. $\hat{Y}$ is typically a **loan approval decision** (binary) or an **interest rate or credit limit** (continuous).
+
+The criteria most prominent in fair lending enforcement and academic work are:
+
+- **Fairness through unawareness (FTU).** The lending model does not use race or other protected attributes. This is the baseline in US fair lending compliance. As in insurance, it is insufficient when proxy variables carry protected-attribute information.
+- **Conditional demographic parity (CDP).** After controlling for legitimate credit risk factors, average rates or approval odds are equal across protected groups. This is one analytical measure relevant to disparate-impact analysis. The applicable legal standard depends on the jurisdiction, evidence, and facts of the lending practice.
+- **No omitted-variable bias / controlling for the protected variable (CPV).** The prediction each borrower receives does not depend on group membership, controlling for all risk factors. @fuster2022predictably examine how machine learning affects inequality in credit market outcomes, using a framework related to this criterion.
+
+**What counts as a legitimate factor** in lending is the analogue of the legitimate-factors question in insurance (Step 2). Repayment history, debt-to-income ratio, loan-to-value ratio, and credit utilisation are generally accepted. Geography (zip code, census tract) is contested: it carries credit signal but also redlining history. The list must be agreed with legal and compliance before any model is built.
+
+**Data infrastructure.** In the United States, fair lending analysis is built around Home Mortgage Disclosure Act (HMDA) data, which requires covered lenders to report loan-level application and outcome data including applicant race, ethnicity, and sex. HMDA data allow disparate-impact testing across demographic groups at scale. No equivalent public data source exists for personal loans or credit cards; fair lending analysis in those products depends on proprietary data and internal testing.
+
+### Step 2 · Design fair pricing
+
+The model designs from [Step 2](../Playbook/Step-2-Design-Fair-Pricing.html) (MU, MCDP, MC) carry over to lending with direct substitutions:
+
+| Insurance term | Lending equivalent |
+|---|---|
+| Premium | Interest rate, credit limit, or loan approval |
+| Expected claim cost | Probability of default (PD) or loss given default (LGD) |
+| Claims history | Repayment history, delinquency flag |
+| Legitimate factors | Credit risk factors accepted by the regulator |
+| Community rating | Uniform pricing regardless of risk |
+
+The core modelling question is the same: how much of the rate differential across protected groups reflects legitimate credit risk, and how much reflects proxy discrimination? MCDP separates these by retaining legitimate credit factors while debiasing other predictors. MC computes a discrimination-free rate by averaging the full model's output over all protected-group values.
+
+@bartlett2022consumer estimate that, in GSE purchase mortgage comparisons, minority borrowers pay several basis points more than comparable white borrowers after controlling for observable risk characteristics, with smaller differentials in some refinance comparisons. The CPV and MCDP designs could be explored as ways to reduce such residual disparities, subject to lending-specific validation and legal review.
+
+**Credit-specific modelling challenges.** Three difficulties are particularly acute in consumer lending, though analogues exist in insurance.
+
+The first is **label bias**. A credit model is trained on observed defaults, but defaults are only observed for borrowers who received loans. Applicants who were denied credit never enter the training data with an outcome. If past loan officers discriminated against minority applicants, the surviving loan book is a biased sample: minority borrowers who were approved faced a higher bar, so their observed default rates understate the true credit quality of the broader minority population. A model trained on this data encodes the original bias. @dobbie2021measuring use a discontinuity in automated underwriting scores to identify the causal effect of loan officer discretion, finding evidence of racial bias in marginal lending decisions that credit scores alone cannot correct.
+
+The second is **feedback loops**. A deployed credit model determines which new borrowers enter the next round of training data. A model that under-scores certain groups reduces their approval rates, removing them from future data and reinforcing the pattern. The same dynamic can arise in insurance when underwriting exclusions create a similar selection, but the effect is more pronounced in lending because loan denial is a harder and more systematic screen.
+
+The third is **thin-file populations**. Many borrowers — younger people, recent immigrants, and those who have avoided formal credit — have limited credit history. Standard credit scoring models assign them uncertain or penalised scores, not because they are high-risk but because the data are sparse. Fairness interventions that rely on rich covariate sets to control for legitimate risk factors may perform poorly for thin-file borrowers, whose risk profile cannot be estimated reliably from the available record. Alternative data (rent payments, utility bills, bank account behaviour) can extend coverage but introduce their own proxy risks.
+
+A fourth concern is **unstructured and behavioural big data**. Fintechs and lenders increasingly use inputs that go beyond transaction history: call-centre voice recordings, written communication tone and language, social media activity, and video-based identity verification. These modalities carry dense demographic signal. Voice encodes age, gender, and accent; language use reflects education, national origin, and ethnicity; video-based features can correlate with race. Unlike tabular proxies such as postcode, these inputs are difficult to audit through standard regression-based testing because the sensitive signal is embedded in high-dimensional feature representations rather than interpretable variables. A lending model that uses language embeddings or voice features may satisfy fairness through unawareness (no race variable in the feature set) while replicating demographic disparities through the embeddings themselves.
+
+### Step 3 · Assess impact
+
+The welfare framework in [Step 3](../Playbook/Step-3-Assess-Impact.html) applies with one translation: welfare is now measured in interest rate differentials, approval rates, and credit access, not insurance premiums.
+
+The structural tension identified in Step 3 (that price fairness and markup fairness pull in opposite directions) reappears in lending as a tension between **rate fairness** and **profitability parity**. A rule that equalises average rates across groups with different default risks requires the lender to cross-subsidise the higher-risk group, which affects return on equity and may reduce credit supply to the cross-subsidising group.
+
+Participation effects are especially prominent in lending. When a fairness rule raises rates for lower-risk borrowers (to subsidise higher-risk borrowers in the same protected group), some lower-risk borrowers may leave the market or switch lenders, changing the composition of the remaining pool. The welfare calculation must account for this selection, as Step 3 discusses in the insurance context.
+
+### Step 4 · Audit the system
+
+The audit protocol in [Step 4](../Playbook/Step-4-Audit-the-System.html) applies to lending. The same pre-commitment requirement, corrected inference (HC3), and equivalence testing framework transfer to a lending audit. The statistical method and tolerance margins must be calibrated to the lending outcome and applicable regulatory standards — tolerance bands appropriate for insurance premiums may not carry over directly to interest rates or approval rates. Response variable choices are:
+
+- **Quoted interest rate or APR**: the lending analogue of quoted premium
+- **Approval indicator**: a binary outcome, requiring a generalised linear model in the audit regression
+- **Credit limit**: a continuous outcome subject to the same analysis as a quoted price
+
+The same pre-specification requirement applies. All design choices (fairness criterion, legitimate controls, tolerance bands, sample design) must be fixed before any lending data is examined.
+
+The structure of Step 4 maps to what a model risk management (MRM) function should maintain for algorithmic lending systems. SR 26-2 (Federal Reserve / OCC / FDIC, April 2026) sets current model risk management expectations, including documentation, validation, and ongoing monitoring [@sr262026]. It supersedes SR 11-7 (2011) and applies primarily to banking organizations over $30 billion in total assets, though its principles are widely referenced across the industry.
+
+## Key references for banking practitioners
+
+| Topic | Reference |
+|---|---|
+| Machine learning and credit access | @fuster2022predictably |
+| Mortgage lending discrimination | @bartlett2022consumer |
+| Bias measurement in consumer lending | @dobbie2021measuring |
+| Fair lending regulation (US) | @cfpb2023fairlending |
+| EU AI Act and credit scoring | @euaiact2024 |
+| UK Consumer Duty | @fca2023consumerdutyguidance |
+| Proxy variable and audit methodology | @xin2026proxyrace; @huang2026fairtesting |

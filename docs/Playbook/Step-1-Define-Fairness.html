@@ -493,6 +493,7 @@ window.Quarto = {
 <li><em>Identifiable proxies.</em> Facially neutral variables that stand in for a protected attribute (for example, geographic area correlated with race, or variables correlated with gender)</li>
 <li><em>Unidentifiable proxies.</em> Opaque models that combine many variables and reproduce protected-group disparities without a single obvious surrogate</li>
 </ul>
+<p>High-dimensional inputs such as voice recordings, language embeddings, and video features present a particularly acute version of this problem: demographic signal is diffuse across thousands of features, invisible to variable-level proxy tests, and may not be traceable to any single input.</p>
 <p>Algorithmic discrimination is generally a form of indirect discrimination. Omitting protected variables from a model (<a href="#fairness-criteria">fairness through unawareness (FTU)</a>) does not guarantee fair outputs if proxies or complex algorithms remain. <span class="citation" data-cites="chibanda2022defining">Chibanda (<a href="#ref-chibanda2022defining" role="doc-biblioref">2022</a>)</span> examines how key terms — proxy discrimination, disparate impact, and disparate treatment — are used inconsistently across regulatory and industry contexts, and argues for greater precision in how they are defined before any fairness test is designed.</p>
 <section id="why-inputs-not-enough" class="level5">
 <h5 class="anchored" data-anchor-id="why-inputs-not-enough">Why restricting inputs is not enough</h5>
