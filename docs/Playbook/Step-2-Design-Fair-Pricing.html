@@ -297,7 +297,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-can-fair-pricing-be-achieved" id="toc-how-can-fair-pricing-be-achieved" class="nav-link active" data-scroll-target="#how-can-fair-pricing-be-achieved">How do you build a fair pricing model?</a></li>
+  <li><a href="#how-can-fair-pricing-be-achieved" id="toc-how-can-fair-pricing-be-achieved" class="nav-link active" data-scroll-target="#how-can-fair-pricing-be-achieved">What this step is about</a></li>
   <li><a href="#mini-glossary" id="toc-mini-glossary" class="nav-link" data-scroll-target="#mini-glossary">Mini-glossary</a></li>
   <li><a href="#model-designs" id="toc-model-designs" class="nav-link" data-scroll-target="#model-designs">Model designs</a></li>
   <li><a href="#model-criterion-mapping" id="toc-model-criterion-mapping" class="nav-link" data-scroll-target="#model-criterion-mapping">Matching model to criterion</a></li>
@@ -352,7 +352,7 @@ window.Quarto = {
 <p><a href="Step-1-Define-Fairness.html">Step 1: Define fairness</a>. Agree on the fairness criterion before choosing a model.</p>
 <p>This step focuses on the <a href="Step-1-Define-Fairness.html#anti-discrimination">anti-discrimination lens</a> from Step 1. It covers how to build models that meet legal and statistical fairness criteria. For demand modelling, price optimisation, and welfare effects once prices reach the market, see <a href="Step-3-Assess-Impact.html">Step 3</a>.</p>
 <p><a href="../Case Study 2/case_study2.html">Case Study: Fair Models</a> provides a full insurance implementation using generalised linear models (GLMs) and XGBoost (a machine learning algorithm based on decision trees). For a translation to consumer lending and credit, see <a href="../Applications/Banking.html">Application: Consumer Credit</a>.</p>
-<p>Governance readers, see <a href="#implementation">Implementation</a> and <a href="#checklist">Checklist</a>. Model development, see <a href="#model-designs">Model designs</a>. Full example, see <a href="../Case Study 2/case_study2.html">Case Study: Fair Models</a>.</p>
+<p>Governance readers, see <a href="#what-this-step-is-about">For governance readers</a>, <a href="#implementation">Implementation</a>, and <a href="#checklist">Checklist</a>. Model development, see <a href="#model-designs">Model designs</a>. Full example, see <a href="../Case Study 2/case_study2.html">Case Study: Fair Models</a>.</p>
 </div>
 </div>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
@@ -366,9 +366,9 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Four model families (MU, MDP, MCDP, and MC) each implement a different fairness criterion. Match the model to the regulatory obligation identified in Step 1, not to what is most convenient to build.</li>
-<li>The fairness–accuracy trade-off is real but manageable. On a benchmark auto insurance dataset, fairness-constrained models using XGBoost retained most predictive power while substantially reducing group price disparities. Results on other datasets, products, or constraint choices may differ.</li>
-<li>Fairness can be enforced at three stages of the modelling pipeline: pre-processing (adjusting inputs before training, as in MDP and MCDP), in-processing (building fairness constraints into the training objective), and post-processing (adjusting outputs after training, as in MC). The right stage depends on the criterion chosen and the production system.</li>
+<li>There are four main model designs, each implementing a different fairness criterion. The choice should follow from Step 1, not from what is most convenient to build.</li>
+<li>A fairer model is usually slightly less accurate. On a benchmark auto insurance dataset, the accuracy cost was modest while the reduction in price disparities between groups was substantial. Results on other datasets, products, or constraint choices may differ.</li>
+<li>Fairness can be enforced at three stages: before training (adjusting the input data), during training (building fairness into the model objective), or after training (adjusting predictions). The right stage depends on the criterion chosen and the production system.</li>
 </ul>
 </div>
 </div>
@@ -391,9 +391,29 @@ window.Quarto = {
 </div>
 </div>
 <section id="how-can-fair-pricing-be-achieved" class="level3">
-<h3 class="anchored" data-anchor-id="how-can-fair-pricing-be-achieved">How do you build a fair pricing model?</h3>
-<p>Step 1 introduced the firm that removed gender from its model, only to find that postcode, vehicle type, and annual mileage were still carrying gender information through the outputs. Step 2 is about what to do next. Simply removing the protected attribute is one option, though it is the most limited one. This step presents four model designs, each targeting a different fairness criterion, and maps each design to the criterion it is intended to address.</p>
-<p>There are three points at which you can intervene. You can adjust the data before the model sees it (pre-processing). You can build fairness directly into the model’s training objective (in-processing). Or you can adjust the model’s predictions after training is complete (post-processing). Each approach works best for different fairness criteria. The choice should follow from Step 1, not from what is easiest to implement. The taxonomy and its trade-offs are discussed in depth in <span class="citation" data-cites="barocas2023fairness">Barocas et al. (<a href="#ref-barocas2023fairness" role="doc-biblioref">2023</a>)</span>; the insurance-specific implementations here draw primarily on <span class="citation" data-cites="lindholm-etal-2022-discrimination">Lindholm et al. (<a href="#ref-lindholm-etal-2022-discrimination" role="doc-biblioref">2022</a>)</span> and <span class="citation" data-cites="xin2024antidiscrimination">Xin and Huang (<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">2024</a>)</span>.</p>
+<h3 class="anchored" data-anchor-id="how-can-fair-pricing-be-achieved">What this step is about</h3>
+<p>This step answers a specific question: once your firm has agreed on what fairness means (Step 1), how do you build a pricing model that actually meets that standard? Removing race or gender from the model is a starting point, but it is rarely sufficient. Models trained on other variables (postcode, credit score, occupation) can reproduce group disparities through those proxies, even when protected attributes are absent. This step sets out what to do instead.</p>
+<p>The core decision here is not statistical. It is about which factors the firm accepts as legitimate grounds for charging different prices to different customers, and which fairness criterion the firm is committed to meeting. These decisions must be made by legal, compliance, and senior management before modelling begins. The data science team implements the chosen criterion.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For governance readers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Three questions for boards and senior management:</p>
+<ol type="1">
+<li>Which fairness criterion has the firm committed to (Step 1), and is that decision documented?</li>
+<li>Which variables are classified as legitimate rating factors, and who approved the list?</li>
+<li>What accuracy cost has the firm accepted, and has the board seen the magnitude?</li>
+</ol>
+<p>See <a href="#implementation">Implementation</a> for the governance checklist and <a href="#fairness-accuracy">Fairness–accuracy trade-off</a> for evidence on the accuracy cost.</p>
+</div>
+</div>
+<p>There are three points at which a model can be made fair. You can adjust the data before the model sees it (pre-processing). You can build fairness directly into the model’s training objective (in-processing). Or you can adjust the model’s predictions after training is complete (post-processing). Each approach works best for different fairness criteria. The choice should follow from Step 1, not from what is easiest to implement. The taxonomy and its trade-offs are discussed in depth in <span class="citation" data-cites="barocas2023fairness">Barocas et al. (<a href="#ref-barocas2023fairness" role="doc-biblioref">2023</a>)</span>; the insurance-specific implementations here draw primarily on <span class="citation" data-cites="lindholm-etal-2022-discrimination">Lindholm et al. (<a href="#ref-lindholm-etal-2022-discrimination" role="doc-biblioref">2022</a>)</span> and <span class="citation" data-cites="xin2024antidiscrimination">Xin and Huang (<a href="#ref-xin2024antidiscrimination" role="doc-biblioref">2024</a>)</span>.</p>
 <div class="callout callout-style-simple callout-important no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

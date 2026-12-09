@@ -15,15 +15,15 @@ This step focuses on the [anti-discrimination lens](Step-1-Define-Fairness.html#
 
 [Case Study: Fair Models](<../Case Study 2/case_study2.html>) provides a full insurance implementation using generalised linear models (GLMs) and XGBoost (a machine learning algorithm based on decision trees). For a translation to consumer lending and credit, see [Application: Consumer Credit](../Applications/Banking.html).
 
-Governance readers, see [Implementation](#implementation) and [Checklist](#checklist). Model development, see [Model designs](#model-designs). Full example, see [Case Study: Fair Models](<../Case Study 2/case_study2.html>).
+Governance readers, see [For governance readers](#what-this-step-is-about), [Implementation](#implementation), and [Checklist](#checklist). Model development, see [Model designs](#model-designs). Full example, see [Case Study: Fair Models](<../Case Study 2/case_study2.html>).
 :::
 
 ::: {.callout-note appearance="simple" icon="false"}
 ## Key insights from this step
 
-- Four model families (MU, MDP, MCDP, and MC) each implement a different fairness criterion. Match the model to the regulatory obligation identified in Step 1, not to what is most convenient to build.
-- The fairness–accuracy trade-off is real but manageable. On a benchmark auto insurance dataset, fairness-constrained models using XGBoost retained most predictive power while substantially reducing group price disparities. Results on other datasets, products, or constraint choices may differ.
-- Fairness can be enforced at three stages of the modelling pipeline: pre-processing (adjusting inputs before training, as in MDP and MCDP), in-processing (building fairness constraints into the training objective), and post-processing (adjusting outputs after training, as in MC). The right stage depends on the criterion chosen and the production system.
+- There are four main model designs, each implementing a different fairness criterion. The choice should follow from Step 1, not from what is most convenient to build.
+- A fairer model is usually slightly less accurate. On a benchmark auto insurance dataset, the accuracy cost was modest while the reduction in price disparities between groups was substantial. Results on other datasets, products, or constraint choices may differ.
+- Fairness can be enforced at three stages: before training (adjusting the input data), during training (building fairness into the model objective), or after training (adjusting predictions). The right stage depends on the criterion chosen and the production system.
 :::
 
 ::: {#scope-of-this-step .callout-note collapse="true" appearance="simple" icon="false"}
@@ -36,11 +36,25 @@ This step targets **pure premium**, chosen for simplicity and because claim-leve
 If the pricing process also includes **demand modelling** (how likely customers are to buy or renew at a given price) and **price optimisation** (setting prices to maximise profit subject to constraints), the outcome variable moves from technical premium toward market premium. Those stages sit outside the cost model and are covered in [Step 3](Step-3-Assess-Impact.html) and [Case Study: Welfare Implications](<../Case Study 3/case_study3.html>). Underwriter discretion, competitive positioning, broker negotiation, and portfolio or cycle management can move the price further still, and [Step 3](Step-3-Assess-Impact.html#price-optimisation) notes that the case study does not model them.
 :::
 
-## How do you build a fair pricing model? {#how-can-fair-pricing-be-achieved}
+## What this step is about {#how-can-fair-pricing-be-achieved}
 
-Step 1 introduced the firm that removed gender from its model, only to find that postcode, vehicle type, and annual mileage were still carrying gender information through the outputs. Step 2 is about what to do next. Simply removing the protected attribute is one option, though it is the most limited one. This step presents four model designs, each targeting a different fairness criterion, and maps each design to the criterion it is intended to address.
+This step answers a specific question: once your firm has agreed on what fairness means (Step 1), how do you build a pricing model that actually meets that standard? Removing race or gender from the model is a starting point, but it is rarely sufficient. Models trained on other variables (postcode, credit score, occupation) can reproduce group disparities through those proxies, even when protected attributes are absent. This step sets out what to do instead.
 
-There are three points at which you can intervene. You can adjust the data before the model sees it (pre-processing). You can build fairness directly into the model's training objective (in-processing). Or you can adjust the model's predictions after training is complete (post-processing). Each approach works best for different fairness criteria. The choice should follow from Step 1, not from what is easiest to implement. The taxonomy and its trade-offs are discussed in depth in @barocas2023fairness; the insurance-specific implementations here draw primarily on @lindholm-etal-2022-discrimination and @xin2024antidiscrimination.
+The core decision here is not statistical. It is about which factors the firm accepts as legitimate grounds for charging different prices to different customers, and which fairness criterion the firm is committed to meeting. These decisions must be made by legal, compliance, and senior management before modelling begins. The data science team implements the chosen criterion.
+
+::: {.callout-note appearance="simple" icon="false"}
+## For governance readers
+
+Three questions for boards and senior management:
+
+1. Which fairness criterion has the firm committed to (Step 1), and is that decision documented?
+2. Which variables are classified as legitimate rating factors, and who approved the list?
+3. What accuracy cost has the firm accepted, and has the board seen the magnitude?
+
+See [Implementation](#implementation) for the governance checklist and [Fairness–accuracy trade-off](#fairness-accuracy) for evidence on the accuracy cost.
+:::
+
+There are three points at which a model can be made fair. You can adjust the data before the model sees it (pre-processing). You can build fairness directly into the model's training objective (in-processing). Or you can adjust the model's predictions after training is complete (post-processing). Each approach works best for different fairness criteria. The choice should follow from Step 1, not from what is easiest to implement. The taxonomy and its trade-offs are discussed in depth in @barocas2023fairness; the insurance-specific implementations here draw primarily on @lindholm-etal-2022-discrimination and @xin2024antidiscrimination.
 
 ::: {.callout-important appearance="simple" icon="false"}
 ## For practitioners
