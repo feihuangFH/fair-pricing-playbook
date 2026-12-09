@@ -9,13 +9,7 @@ format:
 ::: {.callout-tip appearance="simple" icon="false"}
 ## Prerequisite
 
-[Step 1: Define fairness](Step-1-Define-Fairness.html). Agree on the fairness criterion before choosing a model.
-
-This step focuses on the [anti-discrimination lens](Step-1-Define-Fairness.html#anti-discrimination) from Step 1. It covers how to build models that meet legal and statistical fairness criteria. For demand modelling, price optimisation, and welfare effects once prices reach the market, see [Step 3](Step-3-Assess-Impact.html).
-
-[Case Study: Fair Models](<../Case Study 2/case_study2.html>) provides a full insurance implementation using generalised linear models (GLMs) and XGBoost (a machine learning algorithm based on decision trees). For a translation to consumer lending and credit, see [Application: Consumer Credit](../Applications/Banking.html).
-
-Governance readers, see [For governance readers](#what-this-step-is-about), [Implementation](#implementation), and [Checklist](#checklist). Model development, see [Model designs](#model-designs). Full example, see [Case Study: Fair Models](<../Case Study 2/case_study2.html>).
+[Step 1: Define fairness](Step-1-Define-Fairness.html). Agree on the fairness criterion before choosing a model. [Case Study: Fair Models](<../Case Study 2/case_study2.html>) provides a full implementation example.
 :::
 
 ::: {.callout-note appearance="simple" icon="false"}
