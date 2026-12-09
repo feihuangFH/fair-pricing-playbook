@@ -107,7 +107,7 @@ Before building any fair model, fit a baseline that uses all available variables
 
 The simplest approach is to remove the protected attribute from the training data and fit the model on everything else. This is what most firms already do, either because they do not collect the protected variable or because regulation prohibits its use.
 
-The limitation is real and important. Removing a variable does not remove its influence when other variables in the model are correlated with it. If postcode is correlated with race, and race is the protected attribute, then a model using postcode will still partially reflect race in its outputs. MU prevents direct discrimination but does nothing about indirect discrimination through proxy variables. It is a necessary starting point, not a sufficient solution for jurisdictions concerned with proxy effects.
+The limitation is substantial. Removing a variable does not remove its influence when other variables in the model are correlated with it. If postcode is correlated with race, and race is the protected attribute, then a model using postcode will still partially reflect race in its outputs. MU prevents direct discrimination but does nothing about indirect discrimination through proxy variables. It is a necessary starting point, not a sufficient solution for jurisdictions concerned with proxy effects.
 
 **When to choose MU.** Your jurisdiction prohibits use of the protected attribute but does not require proof that proxy effects are absent. MU is the minimum legal baseline. It does not answer a regulator who asks whether the model's outputs still differ by group.
 

@@ -241,7 +241,7 @@ Second, standard fairness metrics can reduce welfare for protected groups after 
 
 Third, firm and consumer welfare respond differently to each pricing rule. PA tends to reduce markup disparities but at the largest profit cost of any rule studied (around 42 per cent profit loss in the voluntary market scenario), making the fairness gain expensive from the firm's perspective. POB has market-structure-dependent effects. PDP closes price gaps but widens markup gaps. No rule dominates on all dimensions simultaneously.
 
-These findings are drawn from an insurance dataset. The same directional trade-offs — accountable pricing reducing markup disparities at profit cost, demographic parity closing price gaps while widening markup gaps — apply in consumer lending and other contexts where firms optimise prices against predicted customer behaviour.
+These findings are drawn from an insurance dataset. The same directional trade-offs (accountable pricing reducing markup disparities at profit cost, demographic parity closing price gaps while widening markup gaps) apply in consumer lending and other contexts where firms optimise prices against predicted customer behaviour.
 
 Fourth, the qualitative findings hold across voluntary and compulsory market structures. @huang2026welfareaccountable compare a voluntary monopoly market (where consumers can choose not to participate) with a compulsory market (where consumers must hold cover and can switch between competing firms), and find the fundamental trade-offs are remarkably similar in both settings. Market structure matters at the margins, but the choice of regulatory rule is the primary driver of outcomes.
 
