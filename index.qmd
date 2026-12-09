@@ -30,7 +30,7 @@ This playbook translates research from economics, statistics, actuarial science,
 
 | Reader | Recommended path |
 |--------|-----------------|
-| Executives, board members, and senior managers | Read the overview section of each step (the first few paragraphs before the technical detail begins). The governance and implementation sections in Steps 2 and 4 are written for non-technical decision-makers. The application pages (Consumer Credit, Natural Perils) provide context for specific business lines. |
+| Executives, board members, and senior managers | [Step 1](Playbook/Step-1-Define-Fairness.html) (opening sections on fairness criteria and anti-discrimination) → [Step 2: Implementation](Playbook/Step-2-Design-Fair-Pricing.html#implementation) → [Step 3: Who gains and loses](Playbook/Step-3-Assess-Impact.html#who-gains-and-loses) → [Step 4: Governance and monitoring](Playbook/Step-4-Audit-the-System.html#governance-and-monitoring). For business-line context: [Consumer Credit](Applications/Banking.html), [Natural Perils](Applications/NaturalPerils.html). |
 | Compliance, risk, policy, and management | Read the four steps. The case studies are optional technical supplements. |
 | Data science, actuarial, and research | Read the four steps, then follow the case studies linked in the sidebar for implementation detail. |
 :::
