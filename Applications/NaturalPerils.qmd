@@ -35,7 +35,7 @@ Recent finance research documents this linkage directly. @keys2024homeowners use
 
 @sastry2022floodrisk examines who bears flood risk in Florida, using flood-map updates to show that strict insurance coverage limits and lender behaviour combine to leave under-insured borrowers exposed. @sastry2024insurers, with Sen and Tenekedjieva, finds that fragile, insolvent-risk insurers increase mortgage defaults after natural disasters, linking insurance market fragility directly to credit outcomes.
 
-@giglio2021climatefinance survey the broader literature on climate risk and asset prices, including property markets. @hino2021information examine how flood-risk disclosure affects property values, finding that the release of updated flood maps lowers prices in newly designated high-risk zones.
+@giglio2021climatefinance survey the broader literature on climate risk and asset prices, including property markets. @hino2021information examine how flood-risk disclosure affects property values, finding that the release of updated flood maps lowers prices in newly designated high-risk zones. @bakkensen2022flood find that coastal homes are overvalued by 6–13 per cent due to heterogeneity in household beliefs about flood risk, with the gap between informed and uninformed buyers driving mispricing rather than average risk misperception.
 
 The mortgage-insurance linkage matters for fairness analysis. A model that prices flood risk correctly by geography may also be correlated with income and race through housing market sorting. Households cannot easily move out of high-risk areas (especially when they own rather than rent), and their insurance cost reflects the accumulated legacy of where housing was built, who it was built for, and what public investment in flood mitigation followed.
 
@@ -113,6 +113,8 @@ The welfare analysis in [Step 3](../Playbook/Step-3-Assess-Impact.html) applies 
 
 When premiums are constrained below actuarial rates (as in NFIP cross-subsidies or Flood Re cessions), the cross-subsidy reduces the signal value of the premium. Households in lower-risk areas pay more than their risk; households in higher-risk areas pay less. If lower-risk households respond to the higher premium by reducing coverage or switching to narrower products, the pool deteriorates, which is a standard adverse selection dynamic.
 
+The distributional effects of disaster aid compound these dynamics. @billings2022flooded find that FEMA and SBA assistance after Hurricane Harvey was allocated regressively — higher-income and homeowning households received more aid, while credit-constrained households outside the official floodplain faced increased bankruptcies with no comparable support. @gallagher2017katrina find that total household debt fell for the most-flooded households after Hurricane Katrina, largely through mortgage write-downs using flood insurance proceeds, underscoring how insurance coverage shapes the financial recovery path.
+
 The natural perils context adds a spatial externality. Decisions about where to build, how to build, and whether to invest in mitigation are influenced by the premium signal. Subsidised premiums reduce the incentive to elevate properties, build to cyclone standard, or relocate from the highest-risk areas. These effects have long-term consequences for the aggregate loss distribution. A fairness intervention that keeps premiums low today may increase future losses and future affordability problems.
 
 ### Step 4 · Audit the system
@@ -139,7 +141,10 @@ The spatial structure of natural perils data creates additional audit design que
 | Who bears flood risk (Florida) | @sastry2022floodrisk |
 | Insurer exit and mortgage defaults | @sastry2024insurers |
 | Flood map disclosure and property prices | @hino2021information |
+| Coastal home prices and flood risk beliefs | @bakkensen2022flood |
 | Climate finance (survey) | @giglio2021climatefinance |
+| Disaster aid distribution and household finance | @billings2022flooded |
+| Household finance after Hurricane Katrina | @gallagher2017katrina |
 | Flood insurance take-up and experience | @gallagher2014learning |
 | NFIP reform and affordability | @kousky2014affordability; @michelkerjan2011redesigning |
 | UK Flood Re evaluation | @surminski2018floodre |
