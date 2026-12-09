@@ -549,6 +549,7 @@ window.Quarto = {
 <section id="causal-approaches" class="level4">
 <h4 class="anchored" data-anchor-id="causal-approaches">Causal approaches</h4>
 <p>The model designs above treat fairness as a statistical property of inputs or outputs. A causal approach goes further, asking which pathways from rating variables to prices are permissible. If a variable influences price partly through a protected attribute (for example, postcode partly proxies race), a causal model can block that specific pathway while preserving the legitimate influence of the variable. This requires specifying a causal graph: a diagram of which variables cause which outcomes and through which routes.</p>
+<p>The formal mechanism underlying this approach is <strong>path-specific effects</strong>: the total effect of the protected attribute on price is decomposed into components along distinct causal pathways. Pathways running through legitimate rating factors are permissible; pathways running directly or through illegitimate mediators are not. A causal fairness criterion removes only the impermissible components, leaving legitimate causal influence intact. <span class="citation" data-cites="nabi2018fair">Nabi and Shpitser (<a href="#ref-nabi2018fair" role="doc-biblioref">2018</a>)</span> formalise this framework for fair inference on outcomes, and <span class="citation" data-cites="chiappa2019path">Chiappa (<a href="#ref-chiappa2019path" role="doc-biblioref">2019</a>)</span> extend it to path-specific counterfactual fairness, deriving criteria under which individual predictions are fair with respect to specified causal pathways.</p>
 <p><span class="citation" data-cites="araiza2022discrimination">Araiza Iturria et al. (<a href="#ref-araiza2022discrimination" role="doc-biblioref">2024</a>)</span> derive a discrimination-free premium explicitly under a causal framework in the insurance context, extending the statistical approach of <span class="citation" data-cites="lindholm-etal-2022-discrimination">Lindholm et al. (<a href="#ref-lindholm-etal-2022-discrimination" role="doc-biblioref">2022</a>)</span>. <span class="citation" data-cites="cote2025fair">Côté et al. (<a href="#ref-cote2025fair" role="doc-biblioref">2025</a>)</span> implement a broader causal taxonomy of fairness methods in insurance, classifying approaches as best-estimate, unaware, aware, hyperaware, or corrective depending on how much causal information is incorporated. Causal methods are more demanding to implement (they require domain knowledge about causal structure in addition to data) but more precise about what discrimination they remove.</p>
 </section>
 </section>
@@ -710,6 +711,9 @@ CAS Race and Insurance Pricing Task Force. 2025b. <em>Practical Application of B
 <div id="ref-charpentier2024insurance" class="csl-entry" role="listitem">
 Charpentier, Arthur. 2024. <em>Insurance, Biases, Discrimination and Fairness</em>. 1st ed. Springer Actuarial. Springer Nature Switzerland. <a href="https://doi.org/10.1007/978-3-031-49783-4">https://doi.org/10.1007/978-3-031-49783-4</a>.
 </div>
+<div id="ref-chiappa2019path" class="csl-entry" role="listitem">
+Chiappa, Silvia. 2019. <span>“Path-Specific Counterfactual Fairness.”</span> <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> 33: 7801–8. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/4777">https://ojs.aaai.org/index.php/AAAI/article/view/4777</a>.
+</div>
 <div id="ref-cote2025fair" class="csl-entry" role="listitem">
 Côté, Olivier, Marie-Pier Côté, and Arthur Charpentier. 2025. <span>“A Fair Price to Pay: Exploiting Causal Graphs for Fairness in Insurance.”</span> <em>Journal of Risk and Insurance</em> 92 (1): 33–75. <a href="https://doi.org/10.1111/jori.12503">https://doi.org/10.1111/jori.12503</a>.
 </div>
@@ -736,6 +740,9 @@ Lindholm, Mathias, Ronald Richman, Andreas Tsanakas, and Mario V Wüthrich. 2024
 </div>
 <div id="ref-lindholm2024whatisfair" class="csl-entry" role="listitem">
 Lindholm, Mathias, Ronald Richman, Andreas Tsanakas, and Mario V Wüthrich. 2024b. <span>“What Is Fair? <span>P</span>roxy Discrimination Vs. Demographic Disparities in Insurance Pricing.”</span> <em>Scandinavian Actuarial Journal</em> 2024 (9): 935–70. <a href="https://doi.org/10.1080/03461238.2024.2364741">https://doi.org/10.1080/03461238.2024.2364741</a>.
+</div>
+<div id="ref-nabi2018fair" class="csl-entry" role="listitem">
+Nabi, Razieh, and Ilya Shpitser. 2018. <span>“Fair Inference on Outcomes.”</span> <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> 32. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/11553">https://ojs.aaai.org/index.php/AAAI/article/view/11553</a>.
 </div>
 <div id="ref-simon2026dptree" class="csl-entry" role="listitem">
 Simon, Michaël, Michel Denuit, and Julien Trufin. 2026. <span>“<span>DPTree</span> and <span>DPForest</span>: Tree-Based Methods Fulfilling Demographic Parity.”</span> <em>Annals of Actuarial Science</em> 20 (1): 96–114. <a href="https://doi.org/10.1017/S1748499525100092">https://doi.org/10.1017/S1748499525100092</a>.
