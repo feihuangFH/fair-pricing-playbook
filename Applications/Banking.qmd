@@ -34,7 +34,7 @@ The concern is the same as in insurance. Geography can act as a proxy for race i
 | Fraud and transaction monitoring | Decline or freeze | Do false-positive rates differ across demographic groups? | ASIC conduct obligations; indirect discrimination |
 | Financial hardship and collections | Hardship arrangement | Are assessments or repayment arrangements offered equitably? | NCCP Act 2009; ASIC hardship guidance |
 
-## Regulatory landscape {#regulation}
+## Regulatory context {#regulation}
 
 | Jurisdiction | Key rule | What it requires |
 |---|---|---|
@@ -96,7 +96,7 @@ The first is **label bias**. A credit model is trained on observed defaults, but
 
 The second is **feedback loops**. A deployed credit model determines which new borrowers enter the next round of training data. A model that under-scores certain groups reduces their approval rates, removing them from future data and reinforcing the pattern. The same dynamic can arise in insurance when underwriting exclusions create a similar selection, but the effect is more pronounced in lending because loan denial is a harder and more systematic screen.
 
-The third is **thin-file populations**. Many borrowers — younger people, recent immigrants, and those who have avoided formal credit — have limited credit history. Standard credit scoring models assign them uncertain or penalised scores, not because they are high-risk but because the data are sparse. Fairness interventions that rely on rich covariate sets to control for legitimate risk factors may perform poorly for thin-file borrowers, whose risk profile cannot be estimated reliably from the available record. Alternative data (rent payments, utility bills, bank account behaviour) can extend coverage but introduce their own proxy risks.
+The third is **thin-file populations**. Many borrowers (younger people, recent immigrants, and those who have avoided formal credit) have limited credit history. Standard credit scoring models assign them uncertain or penalised scores, not because they are high-risk but because the data are sparse. Fairness interventions that rely on rich covariate sets to control for legitimate risk factors may perform poorly for thin-file borrowers, whose risk profile cannot be estimated reliably from the available record. Alternative data (rent payments, utility bills, bank account behaviour) can extend coverage but introduce their own proxy risks.
 
 A fourth concern is **unstructured and behavioural big data**. Fintechs and lenders increasingly use inputs that go beyond transaction history: call-centre voice recordings, written communication tone and language, social media activity, and video-based identity verification. These modalities carry dense demographic signal. Voice encodes age, gender, and accent; language use reflects education, national origin, and ethnicity; video-based features can correlate with race. Unlike tabular proxies such as postcode, these inputs are difficult to audit through standard regression-based testing because the sensitive signal is embedded in high-dimensional feature representations rather than interpretable variables. A lending model that uses language embeddings or voice features may satisfy fairness through unawareness (no race variable in the feature set) while replicating demographic disparities through the embeddings themselves.
 
@@ -110,7 +110,7 @@ Participation effects are especially prominent in lending. When a fairness rule 
 
 ### Step 4 · Audit the system
 
-The audit protocol in [Step 4](../Playbook/Step-4-Audit-the-System.html) applies to lending. The same pre-commitment requirement, corrected inference (HC3), and equivalence testing framework transfer to a lending audit. The statistical method and tolerance margins must be calibrated to the lending outcome and applicable regulatory standards — tolerance bands appropriate for insurance premiums may not carry over directly to interest rates or approval rates. Response variable choices are:
+The audit protocol in [Step 4](../Playbook/Step-4-Audit-the-System.html) applies to lending. The same pre-commitment requirement, corrected inference (HC3), and equivalence testing framework transfer to a lending audit. The statistical method and tolerance margins must be calibrated to the lending outcome and applicable regulatory standards; tolerance bands appropriate for insurance premiums may not carry over directly to interest rates or approval rates. Response variable choices are:
 
 - **Quoted interest rate or APR**: the lending analogue of quoted premium
 - **Approval indicator**: a binary outcome, requiring a generalised linear model in the audit regression

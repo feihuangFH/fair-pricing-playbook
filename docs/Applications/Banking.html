@@ -299,7 +299,7 @@ window.Quarto = {
   <ul>
   <li><a href="#why-lending-raises-the-same-fairness-questions" id="toc-why-lending-raises-the-same-fairness-questions" class="nav-link active" data-scroll-target="#why-lending-raises-the-same-fairness-questions">Why lending raises the same fairness questions</a></li>
   <li><a href="#where-fair-ai-applies-in-banking" id="toc-where-fair-ai-applies-in-banking" class="nav-link" data-scroll-target="#where-fair-ai-applies-in-banking">Where fair AI applies in banking</a></li>
-  <li><a href="#regulation" id="toc-regulation" class="nav-link" data-scroll-target="#regulation">Regulatory landscape</a></li>
+  <li><a href="#regulation" id="toc-regulation" class="nav-link" data-scroll-target="#regulation">Regulatory context</a></li>
   <li><a href="#mapping-the-four-steps-to-lending" id="toc-mapping-the-four-steps-to-lending" class="nav-link" data-scroll-target="#mapping-the-four-steps-to-lending">Mapping the four steps to lending</a></li>
   <li><a href="#key-references-for-banking-practitioners" id="toc-key-references-for-banking-practitioners" class="nav-link" data-scroll-target="#key-references-for-banking-practitioners">Key references for banking practitioners</a></li>
   </ul>
@@ -412,7 +412,7 @@ window.Quarto = {
 </table>
 </section>
 <section id="regulation" class="level3">
-<h3 class="anchored" data-anchor-id="regulation">Regulatory landscape</h3>
+<h3 class="anchored" data-anchor-id="regulation">Regulatory context</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -520,7 +520,7 @@ window.Quarto = {
 <p><strong>Credit-specific modelling challenges.</strong> Three difficulties are particularly acute in consumer lending, though analogues exist in insurance.</p>
 <p>The first is <strong>label bias</strong>. A credit model is trained on observed defaults, but defaults are only observed for borrowers who received loans. Applicants who were denied credit never enter the training data with an outcome. If past loan officers discriminated against minority applicants, the surviving loan book is a biased sample: minority borrowers who were approved faced a higher bar, so their observed default rates understate the true credit quality of the broader minority population. A model trained on this data encodes the original bias. <span class="citation" data-cites="dobbie2021measuring">Dobbie et al. (<a href="#ref-dobbie2021measuring" role="doc-biblioref">2021</a>)</span> use a discontinuity in automated underwriting scores to identify the causal effect of loan officer discretion, finding evidence of racial bias in marginal lending decisions that credit scores alone cannot correct.</p>
 <p>The second is <strong>feedback loops</strong>. A deployed credit model determines which new borrowers enter the next round of training data. A model that under-scores certain groups reduces their approval rates, removing them from future data and reinforcing the pattern. The same dynamic can arise in insurance when underwriting exclusions create a similar selection, but the effect is more pronounced in lending because loan denial is a harder and more systematic screen.</p>
-<p>The third is <strong>thin-file populations</strong>. Many borrowers — younger people, recent immigrants, and those who have avoided formal credit — have limited credit history. Standard credit scoring models assign them uncertain or penalised scores, not because they are high-risk but because the data are sparse. Fairness interventions that rely on rich covariate sets to control for legitimate risk factors may perform poorly for thin-file borrowers, whose risk profile cannot be estimated reliably from the available record. Alternative data (rent payments, utility bills, bank account behaviour) can extend coverage but introduce their own proxy risks.</p>
+<p>The third is <strong>thin-file populations</strong>. Many borrowers (younger people, recent immigrants, and those who have avoided formal credit) have limited credit history. Standard credit scoring models assign them uncertain or penalised scores, not because they are high-risk but because the data are sparse. Fairness interventions that rely on rich covariate sets to control for legitimate risk factors may perform poorly for thin-file borrowers, whose risk profile cannot be estimated reliably from the available record. Alternative data (rent payments, utility bills, bank account behaviour) can extend coverage but introduce their own proxy risks.</p>
 <p>A fourth concern is <strong>unstructured and behavioural big data</strong>. Fintechs and lenders increasingly use inputs that go beyond transaction history: call-centre voice recordings, written communication tone and language, social media activity, and video-based identity verification. These modalities carry dense demographic signal. Voice encodes age, gender, and accent; language use reflects education, national origin, and ethnicity; video-based features can correlate with race. Unlike tabular proxies such as postcode, these inputs are difficult to audit through standard regression-based testing because the sensitive signal is embedded in high-dimensional feature representations rather than interpretable variables. A lending model that uses language embeddings or voice features may satisfy fairness through unawareness (no race variable in the feature set) while replicating demographic disparities through the embeddings themselves.</p>
 </section>
 <section id="step-3-assess-impact" class="level4">
@@ -531,7 +531,7 @@ window.Quarto = {
 </section>
 <section id="step-4-audit-the-system" class="level4">
 <h4 class="anchored" data-anchor-id="step-4-audit-the-system">Step 4 · Audit the system</h4>
-<p>The audit protocol in <a href="../Playbook/Step-4-Audit-the-System.html">Step 4</a> applies to lending. The same pre-commitment requirement, corrected inference (HC3), and equivalence testing framework transfer to a lending audit. The statistical method and tolerance margins must be calibrated to the lending outcome and applicable regulatory standards — tolerance bands appropriate for insurance premiums may not carry over directly to interest rates or approval rates. Response variable choices are:</p>
+<p>The audit protocol in <a href="../Playbook/Step-4-Audit-the-System.html">Step 4</a> applies to lending. The same pre-commitment requirement, corrected inference (HC3), and equivalence testing framework transfer to a lending audit. The statistical method and tolerance margins must be calibrated to the lending outcome and applicable regulatory standards; tolerance bands appropriate for insurance premiums may not carry over directly to interest rates or approval rates. Response variable choices are:</p>
 <ul>
 <li><strong>Quoted interest rate or APR</strong>: the lending analogue of quoted premium</li>
 <li><strong>Approval indicator</strong>: a binary outcome, requiring a generalised linear model in the audit regression</li>
