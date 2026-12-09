@@ -15,7 +15,7 @@ format:
 ::: {.callout-note appearance="simple" icon="false"}
 ## Key insights from this step
 
-- There are four main model designs, each implementing a different fairness criterion. The choice should follow from Step 1, not from what is most convenient to build.
+- Four model designs are described here as illustrative examples covering the main approaches in the actuarial literature. They are not an exhaustive list. The choice should follow from the criterion in Step 1, not from what is most convenient to build.
 - A fairer model is usually slightly less accurate. On a benchmark auto insurance dataset, the accuracy cost was modest while the reduction in price disparities between groups was substantial. Results on other datasets, products, or constraint choices may differ.
 - Fairness can be enforced at three stages: before training (adjusting the input data), during training (building fairness into the model objective), or after training (adjusting predictions). The right stage depends on the criterion chosen and the production system.
 :::
@@ -35,6 +35,8 @@ If the pricing process also includes **demand modelling** (how likely customers 
 This step answers a specific question: once your firm has agreed on what fairness means (Step 1), how do you build a pricing model that actually meets that standard? Removing race or gender from the model is a starting point, but it is rarely sufficient. Models trained on other variables (postcode, credit score, occupation) can reproduce group disparities through those proxies, even when protected attributes are absent. This step sets out what to do instead.
 
 The core decision here is not statistical. It is about which factors the firm accepts as legitimate grounds for charging different prices to different customers, and which fairness criterion the firm is committed to meeting. These decisions must be made by legal, compliance, and senior management before modelling begins. The data science team implements the chosen criterion.
+
+This step describes four model designs as worked examples. They cover the main approaches in the actuarial literature but are not an exhaustive list. The right approach depends on the criterion from Step 1, the production system, and the regulatory context.
 
 ::: {.callout-note appearance="simple" icon="false"}
 ## For governance readers
@@ -199,7 +201,7 @@ A common concern when fairness constraints are proposed is that they will make t
 
 Fair models including MCDP and MC achieved loss ratios close to those of the unconstrained M0 baseline. The reduction in predictive accuracy was modest while the reduction in price disparities between protected groups was substantial. Fairness-constrained XGBoost models retained most of their predictive edge over GLMs while also meeting fairness criteria that GLMs alone might not satisfy.
 
-@boucher2024telematics examine whether telematics and usage-based rating variables can reduce reliance on sensitive variables such as sex, age, and territory in auto insurance, and find that telematics can partially replace those variables while maintaining predictive performance — a concrete example of fairness and accuracy coexisting in a commercial product.
+@boucher2024telematics examine whether telematics and usage-based rating variables can reduce reliance on sensitive variables such as sex, age, and territory in auto insurance, and find that telematics can partially replace those variables while maintaining predictive performance, a concrete example of fairness and accuracy coexisting in a commercial product.
 
 This does not mean the trade-off is zero. A firm that enforces strict demographic parity will accept greater exposure to adverse selection (the tendency for lower-risk customers to leave the pool when they are cross-subsidising higher-risk customers, leaving a less profitable book), because it will price some high-risk customers identically to lower-risk customers in the same protected group. The relevant question is whether the magnitude of that exposure is acceptable given regulatory requirements and competitive pressures. That is a business decision, but it can be quantified. On the benchmark dataset studied here, the accuracy costs were modest; they may differ with other data, products, or constraint designs.
 
