@@ -65,11 +65,11 @@ Australian home insurance markets in cyclone-exposed northern regions have faced
 
 In response, the Australian government established a Cyclone Reinsurance Pool in 2022, allowing insurers to cede cyclone risk to the government pool at below-market rates. The ACCC assessed that if governments wished to provide immediate relief, targeted subsidies would be more direct and transparent than a reinsurance pool, since the pool's benefit depends on insurers passing cost reductions through to consumers.
 
-The northern Australia case illustrates the availability problem in its starkest form: in the most exposed areas, the market fails to function at any price that households can plausibly pay, and the gap between actuarial risk and community economic capacity is too large for price adjustments alone to bridge.
+@jarzabkowski2023disaster examine the Australian cyclone and flood market as one of their case studies, situating the northern Australia affordability crisis within a broader international pattern of insurer retreat from climate-exposed markets. The northern Australia case illustrates the availability problem in its starkest form: in the most exposed areas, the market fails to function at any price that households can plausibly pay, and the gap between actuarial risk and community economic capacity is too large for price adjustments alone to bridge.
 
 ### European Union: the protection gap
 
-Across the European Union, the gap between insured and uninsured natural peril losses has been a persistent policy concern. EIOPA has documented a large and growing natural catastrophe protection gap, particularly for flood risk in central and eastern Europe, where insurance penetration remains low. The gap reflects both affordability constraints and lack of product availability in some markets.
+Across the European Union, the gap between insured and uninsured natural peril losses has been a persistent policy concern. EIOPA has documented a large and growing natural catastrophe protection gap, particularly for flood risk in central and eastern Europe, where insurance penetration remains low. The gap reflects both affordability constraints and lack of product availability in some markets. @jarzabkowski2023disaster study 17 Protection Gap Entities operating across 49 countries, examining how public-private institutional arrangements step in to provide disaster insurance where private markets fail. Their analysis spans multiple peril types and jurisdictions, providing comparative evidence on the design and performance of state-backed pools and other hybrid mechanisms.
 
 The EU does not operate a single flood or natural perils insurance pool at the EU level. Member states operate their own arrangements, ranging from France's CatNat regime (a mandatory surcharge on all property insurance policies, with government reinsurance through the Caisse Centrale de Réassurance) to countries with largely unsubsidised private markets. The diversity of arrangements reflects differences in hazard geography, historical property ownership, and welfare state traditions.
 
@@ -145,3 +145,4 @@ The spatial structure of natural perils data creates additional audit design que
 | UK Flood Re evaluation | @surminski2018floodre |
 | Northern Australia insurance affordability | @accc2020northern |
 | Credit scores and home insurance pricing (US) | @keys2026pricing |
+| Protection Gap Entities (international comparative) | @jarzabkowski2023disaster |
