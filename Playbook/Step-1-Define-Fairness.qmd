@@ -167,6 +167,10 @@ The criteria below apply to any predicted outcome $\hat{Y}$, whether continuous 
 | Separation [@hardt2016equality] | After conditioning on the true outcome, $\hat{Y}$ is independent of the protected attribute | Equal likelihood of fraud investigation across groups, once controlling for whether fraud was ultimately detected |
 | Sufficiency | After conditioning on $\hat{Y}$, the true outcome is independent of the protected attribute | Equal distribution of claims across groups at each estimated mortality risk score |
 
+#### Choice of response variable {#response-variable}
+
+These criteria can be applied at any stage of the pricing pipeline. Applying CDP to pure premium (the cost model output) is a different requirement from applying it to technical premium or to market premium after demand modelling and price optimisation. A model that satisfies CDP on pure premium can still produce group disparities at the market premium stage if optimisation is applied differentially across groups. The choice of which outcome to test must be made explicit before the audit is designed. [Step 3](Step-3-Assess-Impact.html) measures this gap by tracing price effects from the cost model through to the final market price.
+
 #### Multiple protected attributes {#multiple-attributes}
 
 The criteria above evaluate each protected attribute in isolation. A model that meets demographic parity for gender and for age separately may still produce systematically worse outcomes for a combined subgroup (such as older women) if that subgroup is too small to influence either marginal group statistic. @kearns2018subgroup term this *fairness gerrymandering*: a classifier can satisfy group fairness constraints over individually defined groups while substantially violating them over structured subgroups defined by combinations of protected attributes. Where multiple protected characteristics are legally recognised and subgroup populations may face compounding disadvantages, measuring fairness across attribute combinations is increasingly expected by regulators and courts, even though it requires larger datasets and more complex audit designs.
