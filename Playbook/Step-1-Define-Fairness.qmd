@@ -169,7 +169,7 @@ The criteria below apply to any predicted outcome $\hat{Y}$, whether continuous 
 
 #### Choice of response variable {#response-variable}
 
-These criteria can be applied at any stage of the pricing pipeline. Applying CDP to pure premium (the cost model output) is a different requirement from applying it to technical premium or to market premium after demand modelling and price optimisation. A model that satisfies CDP on pure premium can still produce group disparities at the market premium stage if optimisation is applied differentially across groups. The choice of which outcome to test must be made explicit before the audit is designed. [Step 3](Step-3-Assess-Impact.html) measures this gap by tracing price effects from the cost model through to the final market price.
+These criteria can be applied at any stage of the pricing pipeline. The same criterion applied to pure premium, technical premium, and market premium will produce different requirements and different verdicts. A pricing system that satisfies a fairness criterion at the cost model stage can still fail it at the market premium stage if demand modelling or price optimisation is applied differentially across groups. The choice of which outcome to test must be made explicit before the audit is designed. [Step 3](Step-3-Assess-Impact.html) measures this gap by tracing price effects from the cost model through to the final market price.
 
 #### Multiple protected attributes {#multiple-attributes}
 
