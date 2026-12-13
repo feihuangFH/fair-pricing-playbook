@@ -110,7 +110,7 @@ The welfare outcome for any customer is the difference between their willingness
 
 ## Five pricing rules and who wins under each {#pricing-rules}
 
-@huang2026welfareaccountable compares five distinct approaches to price-setting and measures their effects on consumer welfare and firm profit by protected group. The table below summarises each rule.
+@huang2026welfareaccountable compares five distinct approaches to price-setting and measures their effects on consumer welfare and firm profit by protected group. The five rules below are illustrative examples drawn from that research; they are not an exhaustive list of pricing rules or fairness criteria. The table below summarises each rule.
 
 | Rule | Plain language | Regulatory idea |
 |------|----------------|-----------------|
