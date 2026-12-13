@@ -102,6 +102,49 @@ gtag('js', new Date());
 gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 </script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -490,7 +533,7 @@ gtag('config', 'G-F11HECZVN7', { 'anonymize_ip': true});
 <p><strong>Accountable pricing (PA).</strong> <em>Prices are transparent and decomposable. No hidden surcharges.</em> This requires a transparent, decomposable rating structure: a base rate plus explicit relativities for each factor, similar to how most traditional filed rate plans or standard tariff structures work <span class="citation" data-cites="POWhitePaper NAIC2012">(<a href="#ref-POWhitePaper" role="doc-biblioref">NAIC CAS Task Force 2015</a>; <a href="#ref-NAIC2012" role="doc-biblioref">NAIC 2012</a>)</span>. The firm cannot add a hidden demand-based surcharge on top of the filed rate. PA limits the ability to exploit information asymmetries but does not directly constrain group-level outcomes. The empirical results in <span class="citation" data-cites="huang2026welfarealgorithms">Huang et al. (<a href="#ref-huang2026welfarealgorithms" role="doc-biblioref">2026</a>)</span> find that PA nearly eliminates the markup gap between genders in the voluntary market scenario, reducing the female-to-male markup ratio from 1.21 under unconstrained pricing to 1.07 (a ratio above 1.0 means females are paying more in markup per unit of expected cost than males; 1.21 means 21 per cent more), because the accountability requirement prevents fine-tuned individual exploitation. This improvement comes at a substantial profit cost. In the voluntary market scenario, the firm’s profit falls by around 42 per cent under PA, making the fairness gain expensive from the firm’s perspective.</p>
 <p><strong>Price optimisation ban (POB).</strong> <em>Prices track cost. Demand-based markups are banned.</em> POB requires that prices track estimated cost closely, restricting the firm from adding demand-based markups. The effect on group disparities depends on market structure. In voluntary markets with active competition, POB tends to benefit groups that were previously paying inflated renewal prices. In mandatory markets where customers cannot easily leave, the dynamics differ and POB’s benefits are less predictable. Across the scenarios studied in <span class="citation" data-cites="huang2026welfareaccountable">Huang and Shimao (<a href="#ref-huang2026welfareaccountable" role="doc-biblioref">2026</a>)</span>, POB produces moderate profit losses of around 5 to 8 per cent.</p>
 <p><strong>Demographic parity on prices (PDP).</strong> <em>Average prices are equal across protected groups, regardless of risk.</em> PDP directly constrains average prices to be equal across protected groups <span class="citation" data-cites="xin2022">(<a href="#ref-xin2022" role="doc-biblioref">Xin and Huang 2023</a>)</span>. It is the most direct regulatory response to an observed price gap. It works at the price level, not the cost level, which creates a structural tension described in the next section. The research finds that while PDP achieves near-perfect price equality, it substantially widens the markup gap, raising the female-to-male markup ratio from 1.21 to 1.66 in the voluntary market scenario. In the empirical study, females experience welfare losses under PDP even as their prices become equal to males, because the firm compensates for the price constraint by extracting more profit from the lower-cost group.</p>
-<p><strong>Group fairness on cost estimates (PAF).</strong> <em>Within each risk band, groups pay the same average price.</em> Rather than equalising average prices across groups, PAF requires that within each cost stratum (customers grouped by their estimated cost level), customers from different groups receive the same price on average <span class="citation" data-cites="dolman2018algorithmicIFOA dolman2019summit">(<a href="#ref-dolman2018algorithmicIFOA" role="doc-biblioref">Dolman and Semenovich 2018</a>, <a href="#ref-dolman2019summit" role="doc-biblioref">2019</a>)</span>. This is tighter than PDP in some respects (it controls for risk level) and looser in others (it does not constrain the overall average). The research suggests PAF performs better than PDP on markup fairness for some market structures, at a comparable cost to firm profit, though females can still face welfare losses under PAF where markup differentials remain.</p>
+<p><strong>Group fairness on cost estimates (PAF).</strong> <em>Within each risk band, groups pay the same average price.</em> Rather than equalising average prices across groups, PAF requires that within each cost stratum (customers grouped by their estimated cost level), customers from different groups receive the same price on average <span class="citation" data-cites="dolman2018algorithmicIFOA dolman2019summit">(<a href="#ref-dolman2018algorithmicIFOA" role="doc-biblioref">Dolman and Semenovich 2018</a>, <a href="#ref-dolman2019summit" role="doc-biblioref">2019</a>)</span>. This is tighter than PDP in some respects (it controls for risk level) and looser in others (it does not constrain the overall average). PAF is a form of CDP applied to market premium, with cost stratum as the conditioning variable. It corresponds to the <em>actuarial group fairness</em> criterion in <span class="citation" data-cites="dolman2018algorithmicIFOA">Dolman and Semenovich (<a href="#ref-dolman2018algorithmicIFOA" role="doc-biblioref">2018</a>)</span>, which requires equal expected market prices across groups conditional on the true risk type <span class="math inline">\mu</span>; in practice, the estimated cost stratum serves as a proxy for <span class="math inline">\mu</span>. The research suggests PAF performs better than PDP on markup fairness for some market structures, at a comparable cost to firm profit, though females can still face welfare losses under PAF where markup differentials remain.</p>
 </section>
 <section id="price-markup-tension" class="level3">
 <h3 class="anchored" data-anchor-id="price-markup-tension">The price-fairness and markup-fairness tension</h3>
